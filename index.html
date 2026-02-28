@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Actions réciproques — 3e loi de Newton</title>
+  <style>
+    html,body{height:100%;margin:0}
+    body{
+      display:flex;align-items:center;justify-content:center;
+      background:#e9eef5;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    }
+    .wrap{width:100%;max-width:900px;padding:16px;box-sizing:border-box}
+    .stage{
+      width:550px;height:400px;margin:0 auto;
+      background:#6699cc;border-radius:12px;
+      box-shadow:0 14px 30px rgba(0,0,0,.25);
+      overflow:hidden;
+    }
+    .hint{margin:10px auto 0;max-width:550px;font-size:12px;opacity:.75;text-align:center}
+  </style>
+  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="stage" id="stage"></div>
+    <div class="hint">Si l’animation n’apparaît pas dans ÉLÉA, utilisez un iframe avec sandbox (allow-scripts allow-same-origin…).</div>
+  </div>
+
+  <script>
+    (function () {
+      const ruffle = window.RufflePlayer && window.RufflePlayer.newest ? window.RufflePlayer.newest() : null;
+      const stage = document.getElementById('stage');
+
+      if (!ruffle) {
+        stage.innerHTML = '<div style="padding:16px;color:#fff">Ruffle indisponible.</div>';
+        return;
+      }
+
+      const player = ruffle.createPlayer();
+      player.style.width = "550px";
+      player.style.height = "400px";
+      stage.appendChild(player);
+
+      player.load({ url: "actions-reciproques-3eme-loi-newton.swf" });
+    })();
+  </script>
+</body>
+</html>
